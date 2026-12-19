@@ -101,9 +101,11 @@ export default function Hero() {
             </a>
           </motion.p>
 
-          <motion.p {...enter(0.5)} className="mt-8 text-sm text-secondary">
-            {identity.location}
-          </motion.p>
+          {identity.location && (
+            <motion.p {...enter(0.5)} className="mt-8 text-sm text-secondary">
+              {identity.location}
+            </motion.p>
+          )}
         </div>
       </div>
 

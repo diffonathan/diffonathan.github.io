@@ -41,7 +41,7 @@ export const identity = {
   name: 'Nathan Princer Diffo',
   initials: 'NPD',
   baseline: 'Full Stack Developer · Business Process Digitalisation',
-  location: 'Marrakech, Morocco',
+  location: '',
   telephone: '+212660179871',
   telephoneAffiche: '+212 660 179 871',
   email: 'diffoprincer@gmail.com',
@@ -689,7 +689,7 @@ export const meta = {
   ogLocale: 'en_US',
   title: 'Nathan Princer Diffo — Full Stack Developer, business process digitalisation',
   description:
-    'Full Stack Developer based in Marrakech. I turn processes that live in spreadsheets and Word templates into applications teams use every day — from the interface to the server, payment and go-live included.',
+    'Full Stack Developer. I turn processes that live in spreadsheets and Word templates into applications teams use every day — from the interface to the server, payment and go-live included.',
   descriptionCourte:
     'I turn processes that live in spreadsheets and Word templates into applications teams use every day.',
 }

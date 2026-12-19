@@ -7,7 +7,7 @@
     "langues": "Languages"
   },
   "contact": {
-    "lieu": "Marrakech, Morocco",
+    "lieu": "",
     "telephone": "+212 660 179 871",
     "email": "diffoprincer@gmail.com",
     "site": "diffonathan.github.io",
@@ -31,7 +31,7 @@
       "entrees": [
         {
           "titre": "MBO Services — Full Stack Developer",
-          "sousTitre": "Marrakech, Morocco · IT services company",
+          "sousTitre": "IT services company",
           "meta": "Apr – Sep 2026",
           "lignes": [
             "Two core activities ran on shared spreadsheets and hand-copied Word templates: tender responses and recruitment. *I designed, built and shipped both replacement applications.*",
@@ -190,7 +190,7 @@
       "titre": "Education",
       "entrees": [
         {
-          "titre": "ESMA — Marrakech, Morocco",
+          "titre": "ESMA",
           "meta": "2021 – 2023",
           "lignes": [
             "*2023* — Bac+5, Software Engineering and Web Services.",

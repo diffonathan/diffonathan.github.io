@@ -124,7 +124,7 @@ export const identity = {
   // Même positionnement que le CV et la bannière LinkedIn. « Full Stack » en
   // deux mots : c'est la forme qu'indexe la recherche LinkedIn.
   baseline: 'Développeur Full Stack · Digitalisation des processus métier',
-  location: 'Marrakech, Maroc',
+  location: '',
   /** Format E.164 pour le lien `tel:` ; l'affichage est espacé pour la lecture. */
   telephone: '+212660179871',
   telephoneAffiche: '+212 660 179 871',
@@ -803,7 +803,7 @@ export const meta = {
   ogLocale: 'fr_FR',
   title: 'Nathan Princer Diffo — Développeur Full Stack, digitalisation des processus',
   description:
-    'Développeur Full Stack à Marrakech. Je transforme des processus qui vivent dans des fichiers Excel et des modèles Word en applications que les équipes utilisent tous les jours — de l’interface au serveur, paiement et mise en ligne compris.',
+    'Développeur Full Stack. Je transforme des processus qui vivent dans des fichiers Excel et des modèles Word en applications que les équipes utilisent tous les jours — de l’interface au serveur, paiement et mise en ligne compris.',
   descriptionCourte:
     'Je transforme des processus qui vivent dans Excel et Word en applications que les équipes utilisent tous les jours.',
 }

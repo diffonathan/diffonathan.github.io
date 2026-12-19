@@ -3,7 +3,7 @@
   "titre": "Développeur Full Stack — Digitalisation des processus métier",
   "accroche": "Je transforme des processus qui vivent dans Excel et Word en applications que les équipes utilisent chaque jour. *Dix applications et sites que j'ai livrés sont en ligne*, dont quatre au code entièrement ouvert.",
   "contact": {
-    "lieu": "Marrakech, Maroc",
+    "lieu": "",
     "telephone": "+212 660 179 871",
     "email": "diffoprincer@gmail.com",
     "site": "diffonathan.github.io",
@@ -27,7 +27,7 @@
       "entrees": [
         {
           "titre": "MBO Services — Développeur Full Stack",
-          "sousTitre": "Marrakech · société de services informatiques",
+          "sousTitre": "Société de services informatiques",
           "meta": "avril – septembre 2026",
           "lignes": [
             "Deux activités vivaient dans des Excel partagés et des modèles Word recopiés à la main : les appels d'offres et le recrutement. *J'ai conçu, développé et mis en service les deux applications qui les remplacent.*",
@@ -186,7 +186,7 @@
       "titre": "Formation",
       "entrees": [
         {
-          "titre": "ESMA — Marrakech",
+          "titre": "ESMA",
           "meta": "2021 – 2023",
           "lignes": [
             "*2023* — Bac+5, Ingénierie de Développement et Web Services.",
