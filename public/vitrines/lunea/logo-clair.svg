@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 48" role="img" aria-label="Lunéa">
+  <path fill="#7c5cd6" d="M26 11.4A14 14 0 1 0 26 36.6A11 11 0 1 1 26 11.4Z"/>
+  <g fill="none" stroke="#1f1b2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 14v20h11"/><path d="M68 14v12a7 7 0 0 0 14 0V14"/><path d="M90 34V14l14 20V14"/>
+    <path d="M124 14h-12v20h12M112 24h10M116 9.5l4-3.5"/><path d="M132 34l8-20 8 20M135.2 27h9.6"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 48" role="img" aria-label="Plan Rouge Studio">
+  <path d="M4 16v-8h8M36 16v-8h-8M4 32v8h8M36 32v8h-8" fill="none" stroke-width="2.4" stroke-linecap="round" stroke="#f4efe9"/>
+  <circle cx="20" cy="24" r="6" fill="#e04a63"/>
+  <g fill="none" stroke="#f4efe9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(52 0)" d="M0 34V14h6a5 5 0 0 1 0 10H0"/><path transform="translate(68 0)" d="M0 14v20h10"/><path transform="translate(82 0)" d="M0 34l6-20 6 20M2.2 27h7.6"/><path transform="translate(100 0)" d="M0 34V14l11 20V14"/><path transform="translate(126 0)" d="M0 34V14h6a5 5 0 0 1 0 10H0M6 24l6 10"/><path transform="translate(142 0)" d="M6 14a6 10 0 1 0 0.01 0Z"/><path transform="translate(160 0)" d="M0 14v13a6 6 0 0 0 12 0V14"/><path transform="translate(178 0)" d="M12 18a6.5 8 0 1 0 0.5 10.5V25H7"/><path transform="translate(196 0)" d="M11 14H0v20h11M0 24h9"/></g>
+</svg>

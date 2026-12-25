@@ -30,6 +30,7 @@
     $('.vue-tel').src = f + '-mobile.webp';
     $('.vue-bureau').alt = EN ? nom + ' home page on desktop' : 'Page d\'accueil de ' + nom + ' sur ordinateur';
     $('.vue-tel').alt = EN ? nom + ' home page on mobile' : 'Page d\'accueil de ' + nom + ' sur téléphone';
+    $('#vue-lien').href = BASE + 'vitrines/' + b.dataset.site + (EN ? '/en/' : '/fr/');
     $('#vue-titre').textContent = nom;
     $('#vue-role').textContent = $('.metier', b).textContent + (EN ? ': ' : ' : ') + $('.fonction', b).textContent.replace(/^./, (c) => c.toLowerCase());
   }

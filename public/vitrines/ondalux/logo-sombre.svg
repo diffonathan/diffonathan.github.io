@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 48" role="img" aria-label="Ondalux">
+  <circle cx="22" cy="24" r="17" fill="none" stroke-width="2.4" stroke="#e6f6fa"/>
+  <path d="M9 24c3-7 6-7 9 0s6 7 9 0 4-5 6-3" fill="none" stroke-width="2.8" stroke-linecap="round" stroke="#06b6d4"/>
+  <g fill="none" stroke="#e6f6fa" stroke-width="2.6" stroke-linecap="square"><path transform="translate(52 0)" d="M0 18q0-4 4-4h3q4 0 4 4v12q0 4-4 4H4q-4 0-4-4Z"/><path transform="translate(68 0)" d="M0 34V14l11 20V14"/><path transform="translate(84 0)" d="M0 14h6q5 0 5 5v10q0 5-5 5H0Z"/><path transform="translate(100 0)" d="M0 34V19q0-5 5.5-5T11 19v15M0 26h11"/><path transform="translate(116 0)" d="M0 14v20h10"/><path transform="translate(132 0)" d="M0 14v15q0 5 5.5 5T11 29V14"/><path transform="translate(148 0)" d="M0 14l11 20M11 14 0 34"/></g>
+</svg>
