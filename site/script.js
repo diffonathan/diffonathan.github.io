@@ -6,15 +6,18 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const doux = (t) => t * t * (3 - 2 * t);
 
+  // La version anglaise vit dans en/ : mêmes fichiers, un dossier plus haut
+  const EN = document.documentElement.lang === 'en', BASE = EN ? '../' : '';
+
   /* Copier l'e-mail : utile même sans animations */
   $('#copier').addEventListener('click', async (e) => {
     const mail = 'diffoprincer@gmail.com';
     let ok = true;
     try { await navigator.clipboard.writeText(mail); } catch { ok = false; }
-    const msg = ok ? 'E-mail copié' : mail;
+    const msg = ok ? (EN ? 'Email copied' : 'E-mail copié') : mail;
     e.target.textContent = msg;
     $('#copie-etat').textContent = msg;
-    setTimeout(() => { e.target.textContent = 'Copier mon e-mail'; }, 2600);
+    setTimeout(() => { e.target.textContent = EN ? 'Copy my email' : 'Copier mon e-mail'; }, 2600);
   });
 
   /* Sites concept : agrandir une capture, passer d'un site à l'autre */
@@ -22,13 +25,13 @@
   let siteVu = 0;
   function montrer(i) {
     siteVu = (i + sites.length) % sites.length;
-    const b = sites[siteVu], nom = $('strong', b).textContent, f = 'assets/concepts/' + b.dataset.site;
+    const b = sites[siteVu], nom = $('strong', b).textContent, f = BASE + 'assets/concepts/' + b.dataset.site;
     $('.vue-bureau').src = f + '.webp';
     $('.vue-tel').src = f + '-mobile.webp';
-    $('.vue-bureau').alt = 'Page d\'accueil de ' + nom + ' sur ordinateur';
-    $('.vue-tel').alt = 'Page d\'accueil de ' + nom + ' sur téléphone';
+    $('.vue-bureau').alt = EN ? nom + ' home page on desktop' : 'Page d\'accueil de ' + nom + ' sur ordinateur';
+    $('.vue-tel').alt = EN ? nom + ' home page on mobile' : 'Page d\'accueil de ' + nom + ' sur téléphone';
     $('#vue-titre').textContent = nom;
-    $('#vue-role').textContent = $('.metier', b).textContent + ' : ' + $('.fonction', b).textContent.replace(/^./, (c) => c.toLowerCase());
+    $('#vue-role').textContent = $('.metier', b).textContent + (EN ? ': ' : ' : ') + $('.fonction', b).textContent.replace(/^./, (c) => c.toLowerCase());
   }
   sites.forEach((b, i) => b.addEventListener('click', () => { montrer(i); boite.showModal(); boite.dispatchEvent(new Event('ouverte')); }));
   $$('[data-pas]', boite).forEach((b) => b.addEventListener('click', () => montrer(siteVu + +b.dataset.pas)));
@@ -38,7 +41,7 @@
 
   /* Écrans de verre autour de Nathan (scène de contact) */
   const code = (t) => `<pre>${t}</pre>`;
-  const ecran = (n) => `<img src="assets/projets/${n}.webp" alt="">`;
+  const ecran = (n) => `<img src="${BASE}assets/projets/${n}.webp" alt="">`;
   const VITRES = [
     ecran('artisans'),
     code("<b>const</b> equipe = await\n  comprendre(besoin)\n\n<b>return</b> outil\n  .simple()\n  .enLigne()"),
@@ -152,7 +155,7 @@
   const paysage = () => innerWidth >= 900 || innerWidth >= innerHeight * 0.8;
   // La vidéo est chargée en entier, puis le défilement choisit l'image affichée
   let pret = false, image = 0;
-  fetch(paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4')
+  fetch(BASE + (paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4'))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
     .then((b) => {
       video.src = URL.createObjectURL(b);
@@ -195,7 +198,7 @@
   const portes = Array.from({ length: 9 }, (_, i) => {
     const d = document.createElement('div');
     d.className = 'porte';
-    if (i > 1 && i < 8) d.innerHTML = `<img src="assets/projets/${photos[i - 2]}.webp" alt="" style="${i % 2 ? 'left:3%' : 'right:3%'};${i % 3 ? 'top:14%' : 'bottom:9%'}">`;
+    if (i > 1 && i < 8) d.innerHTML = `<img src="${BASE}assets/projets/${photos[i - 2]}.webp" alt="" style="${i % 2 ? 'left:3%' : 'right:3%'};${i % 3 ? 'top:14%' : 'bottom:9%'}">`;
     couloir.append(d);
     return d;
   });

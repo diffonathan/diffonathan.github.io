@@ -29,6 +29,7 @@ em{font-style:normal;color:var(--bleu)}
 .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.04em;color:#fff;text-decoration:none}.logo span{color:var(--or)}
 .nav nav{display:flex;gap:2rem}.nav nav a{font-size:.98rem;text-decoration:none;padding:.7rem 0}.nav nav a:hover{color:#fff}
 .nav .btn{min-height:44px}
+.outils{display:flex;align-items:center;gap:.4rem}.langue{display:grid;place-items:center;min-width:44px;min-height:44px;font-weight:500;color:#fff;text-decoration:none;border-radius:99px}.langue:hover{color:var(--or)}
 
 /* Scènes */
 .cadre{position:relative;overflow:hidden}
