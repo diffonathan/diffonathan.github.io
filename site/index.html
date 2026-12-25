@@ -20,21 +20,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&display=swap">
 <link rel="preload" as="image" href="assets/avatar.webp">
-<link rel="stylesheet" href="style.css?v=20261225b">
+<link rel="stylesheet" href="style.css?v=20261225c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nathan Princer Diffo","jobTitle":"Développeur Full Stack","url":"https://diffonathan.github.io","sameAs":["https://github.com/diffonathan","https://www.linkedin.com/in/nathan-princer-diffo"]}</script>
 </head>
 <body>
 <a class="skip" href="#projets">Aller aux projets</a>
-<canvas id="poussiere" aria-hidden="true"></canvas>
 <div class="halo" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="Nathan Princer Diffo, retour en haut">Nathan<span>.</span></a>
   <nav aria-label="Navigation principale">
     <a href="#projets">Projets</a><a href="#savoir-faire">Savoir-faire</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
   </nav>
-  <div class="outils"><a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn btn-verre" href="cv.pdf" target="_blank" rel="noopener">Mon CV</a></div>
+  <div class="outils"><a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn btn-verre" href="cv.pdf" target="_blank" rel="noopener">Mon CV</a><button class="btn btn-plein" type="button" data-discuter>Discutons</button></div>
 </header>
 
 <main id="top">
@@ -42,16 +40,16 @@
 <section class="hero" data-scene="hero">
   <div class="cadre">
     <div class="film" role="img" aria-label="Avatar 3D de Nathan Princer Diffo, en chemise blanche, devant des vitrines de verre lumineuses">
-      <video poster="assets/avatar.webp" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <img src="assets/avatar.webp" alt="" decoding="sync"><canvas aria-hidden="true"></canvas>
     </div>
     <div class="voile" aria-hidden="true"></div>
-    <div class="vitrines" aria-hidden="true"><img src="assets/projets/artisans.webp" alt=""><img src="assets/projets/factura.webp" alt=""><img src="assets/projets/hopetraders.webp" alt=""></div>
+    <div class="vitrines" aria-hidden="true"><img src="assets/projets/petit/artisans.webp" alt="" decoding="sync"><img src="assets/projets/petit/factura.webp" alt="" decoding="sync"><img src="assets/projets/petit/hopetraders.webp" alt="" decoding="sync"></div>
     <div class="mots" aria-hidden="true"><span>L'interface</span><span>Le serveur</span><span>En ligne</span></div>
     <div class="hero-texte">
       <p class="mono">Nathan Princer Diffo — Développeur Full Stack</p>
       <h1>Je construis les applications que les équipes <em>ouvrent vraiment.</em></h1>
       <p class="chapeau">De l'interface à la mise en ligne, avec l'IA quand elle est utile.</p>
-      <div class="actions"><a class="btn btn-plein" href="#projets">Voir mes projets</a><a class="btn btn-verre" href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a></div>
+      <div class="actions"><a class="btn btn-plein" href="#projets">Voir mes projets</a><button class="btn btn-verre" type="button" data-discuter>Discutons</button></div>
     </div>
     <p class="defile mono" aria-hidden="true">Faites défiler</p>
   </div>
@@ -77,27 +75,27 @@
     <h2 id="titre-projets" class="mono">Projets</h2>
 
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/artisans.webp" width="1360" height="850" alt="Écran de recherche d'Artisans.ma"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/artisans.webp" width="1360" height="850" alt="Écran de recherche d'Artisans.ma"></div>
       <div class="infos"><h3>Artisans.ma</h3><p>Trouver un artisan qui accepte de venir chez vous.</p><p class="tech mono">NestJS · GraphQL · MongoDB · Next.js</p><p class="liens"><a href="https://artisans-ma.onrender.com" target="_blank" rel="noopener">Voir le site<span class="vh"> Artisans.ma</span></a><a href="https://github.com/diffonathan/artisans-ma" target="_blank" rel="noopener">Lire le code<span class="vh"> d'Artisans.ma</span></a></p></div>
     </article>
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/factura.webp" width="1360" height="850" alt="Tableau de bord de Factura"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/factura.webp" width="1360" height="850" alt="Tableau de bord de Factura"></div>
       <div class="infos"><h3>Factura</h3><p>Une facturation marocaine sans trou de numérotation.</p><p class="tech mono">Laravel · Vue.js · PostgreSQL · Docker</p><p class="liens"><a href="https://factura-eu.onrender.com" target="_blank" rel="noopener">Voir le site<span class="vh"> Factura</span></a><a href="https://github.com/diffonathan/factura" target="_blank" rel="noopener">Lire le code<span class="vh"> de Factura</span></a></p></div>
     </article>
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/mizan.webp" width="1360" height="850" alt="Mizan, assistant sur le Code du travail marocain"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/mizan.webp" width="1360" height="850" alt="Mizan, assistant sur le Code du travail marocain"></div>
       <div class="infos"><h3>Mizan</h3><p>Répondre sur le Code du travail marocain, ou se taire.</p><p class="tech mono">Python · FastAPI · RAG · Docker</p><p class="liens"><a href="https://nathanprincer-mizan-tutoriel.static.hf.space" target="_blank" rel="noopener">Voir la démo<span class="vh"> de Mizan</span></a><a href="https://github.com/diffonathan/mizan" target="_blank" rel="noopener">Lire le code<span class="vh"> de Mizan</span></a></p></div>
     </article>
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/rdv-sante.webp" width="1360" height="850" alt="Écran de file d'attente de RDV Santé"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/rdv-sante.webp" width="1360" height="850" alt="Écran de file d'attente de RDV Santé"></div>
       <div class="infos"><h3>RDV Santé</h3><p>Le rendez-vous et la file d'attente, en temps réel.</p><p class="tech mono">Angular · Java · Spring Boot · Kafka</p><p class="liens"><a href="https://rdv-sante.onrender.com" target="_blank" rel="noopener">Voir le site<span class="vh"> RDV Santé</span></a><a href="https://github.com/diffonathan/rdv-sante" target="_blank" rel="noopener">Lire le code<span class="vh"> de RDV Santé</span></a></p></div>
     </article>
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/hopetraders.webp" width="1360" height="850" alt="Page d'accueil de Hope Traders Academy"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/hopetraders.webp" width="1360" height="850" alt="Page d'accueil de Hope Traders Academy"></div>
       <div class="infos"><h3>Hope Traders Academy</h3><p>Formation, abonnements et espace membres.</p><p class="tech mono">React · TypeScript · Cloudflare · Stripe</p><p class="liens"><a href="https://vip.hopetraders.fr" target="_blank" rel="noopener">Voir le site<span class="vh"> Hope Traders Academy</span></a></p></div>
     </article>
     <article class="projet">
-      <div class="ecran"><img loading="lazy" src="assets/projets/tasswiya-regle.webp" width="1360" height="850" alt="Écran d'une règle de délai dans Tasswiya"></div>
+      <div class="ecran"><img loading="lazy" decoding="sync" src="assets/projets/tasswiya-regle.webp" width="1360" height="850" alt="Écran d'une règle de délai dans Tasswiya"></div>
       <div class="infos"><h3>Tasswiya</h3><p>Les délais du chèque sans provision, sous contrôle.</p><p class="tech mono">Symfony · PHP · PostgreSQL · Docker</p><p class="liens"><a href="https://github.com/diffonathan/tasswiya" target="_blank" rel="noopener">Lire le code<span class="vh"> de Tasswiya</span></a></p></div>
     </article>
     <div class="reperes" role="group" aria-label="Choisir un projet"></div>
@@ -109,14 +107,14 @@
   <h2 id="titre-concepts" class="decoupe">Huit métiers. Huit univers.</h2>
   <p class="chapeau monte">Des marques inventées, pour montrer comment un site peut prendre un rendez-vous, une réservation ou une demande de devis.</p>
   <ul class="mur">
-    <li><button type="button" data-site="ohmza"><span class="apercu"><img loading="lazy" src="assets/concepts/ohmza.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/ohmza-mobile.webp" width="390" height="844" alt=""></span><strong>Ohmza</strong><span class="metier">BTP et électricité</span><span class="fonction">Devis guidé, avec estimation immédiate</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="ivora"><span class="apercu"><img loading="lazy" src="assets/concepts/ivora.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/ivora-mobile.webp" width="390" height="844" alt=""></span><strong>Clinique Ivora</strong><span class="metier">Clinique dentaire</span><span class="fonction">Prise de rendez-vous en ligne</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="ondalux"><span class="apercu"><img loading="lazy" src="assets/concepts/ondalux.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/ondalux-mobile.webp" width="390" height="844" alt=""></span><strong>Ondalux</strong><span class="metier">Son, lumière, LED</span><span class="fonction">Configurateur d'événement</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="lys-lanterne"><span class="apercu"><img loading="lazy" src="assets/concepts/lys-lanterne.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/lys-lanterne-mobile.webp" width="390" height="844" alt=""></span><strong>Lys &amp; Lanterne</strong><span class="metier">Décoration de mariages</span><span class="fonction">Budget selon le nombre d'invités</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="ifri"><span class="apercu"><img loading="lazy" src="assets/concepts/ifri.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/ifri-mobile.webp" width="390" height="844" alt=""></span><strong>Ifri Horizons</strong><span class="metier">Excursions</span><span class="fonction">Réservation avec places restantes</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="pixou"><span class="apercu"><img loading="lazy" src="assets/concepts/pixou.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/pixou-mobile.webp" width="390" height="844" alt=""></span><strong>Pixou Box</strong><span class="metier">Photobooth</span><span class="fonction">Réservation d'une date</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="plan-rouge"><span class="apercu"><img loading="lazy" src="assets/concepts/plan-rouge.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/plan-rouge-mobile.webp" width="390" height="844" alt=""></span><strong>Plan Rouge</strong><span class="metier">Studio photo et podcast</span><span class="fonction">Créneaux et estimation du prix</span><span class="vh">Agrandir</span></button></li>
-    <li><button type="button" data-site="lunea"><span class="apercu"><img loading="lazy" src="assets/concepts/lunea.webp" width="1440" height="860" alt=""><img loading="lazy" class="tel" src="assets/concepts/lunea-mobile.webp" width="390" height="844" alt=""></span><strong>Lunéa</strong><span class="metier">Cabinet de gynécologie</span><span class="fonction">Rendez-vous par étape de vie</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="ohmza"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/ohmza.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/ohmza-mobile.webp" width="390" height="844" alt=""></span><strong>Ohmza</strong><span class="metier">BTP et électricité</span><span class="fonction">Devis guidé, avec estimation immédiate</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="ivora"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/ivora.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/ivora-mobile.webp" width="390" height="844" alt=""></span><strong>Clinique Ivora</strong><span class="metier">Clinique dentaire</span><span class="fonction">Prise de rendez-vous en ligne</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="ondalux"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/ondalux.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/ondalux-mobile.webp" width="390" height="844" alt=""></span><strong>Ondalux</strong><span class="metier">Son, lumière, LED</span><span class="fonction">Configurateur d'événement</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="lys-lanterne"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/lys-lanterne.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/lys-lanterne-mobile.webp" width="390" height="844" alt=""></span><strong>Lys &amp; Lanterne</strong><span class="metier">Décoration de mariages</span><span class="fonction">Budget selon le nombre d'invités</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="ifri"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/ifri.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/ifri-mobile.webp" width="390" height="844" alt=""></span><strong>Ifri Horizons</strong><span class="metier">Excursions</span><span class="fonction">Réservation avec places restantes</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="pixou"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/pixou.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/pixou-mobile.webp" width="390" height="844" alt=""></span><strong>Pixou Box</strong><span class="metier">Photobooth</span><span class="fonction">Réservation d'une date</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="plan-rouge"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/plan-rouge.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/plan-rouge-mobile.webp" width="390" height="844" alt=""></span><strong>Plan Rouge</strong><span class="metier">Studio photo et podcast</span><span class="fonction">Créneaux et estimation du prix</span><span class="vh">Agrandir</span></button></li>
+    <li><button type="button" data-site="lunea"><span class="apercu"><img loading="lazy" decoding="sync" src="assets/concepts/lunea.webp" width="1440" height="860" alt=""><img loading="lazy" decoding="sync" class="tel" src="assets/concepts/lunea-mobile.webp" width="390" height="844" alt=""></span><strong>Lunéa</strong><span class="metier">Cabinet de gynécologie</span><span class="fonction">Rendez-vous par étape de vie</span><span class="vh">Agrandir</span></button></li>
   </ul>
   <p class="tech mono">Astro · TypeScript · Hono · Playwright</p>
 </section>
@@ -127,9 +125,9 @@
 
 <section class="piliers" id="savoir-faire" aria-labelledby="titre-sf">
   <h2 id="titre-sf" class="grand decoupe">Ce que je sais faire</h2>
-  <article class="pilier"><div><h3>Applications métier</h3><p>Excel et Word deviennent un outil partagé, avec une seule saisie et un suivi clair.</p><p class="tech mono">Laravel · Symfony · FastAPI · PostgreSQL · MySQL</p></div><img loading="lazy" src="assets/projets/factura-document.webp" width="1360" height="850" alt="Document généré par Factura"></article>
-  <article class="pilier"><div><h3>Web et mobile</h3><p>La même qualité, du grand écran au téléphone.</p><p class="tech mono">React · TypeScript · Angular · Vue.js · Flutter</p></div><img loading="lazy" src="assets/projets/artisans-recherche.webp" width="1360" height="850" alt="Résultats de recherche d'Artisans.ma"></article>
-  <article class="pilier"><div><h3>Intelligence artificielle</h3><p>L'IA propose, la source prouve. Chaque réponse montre d'où elle vient.</p><p class="tech mono">Claude · RAG · analyse de documents</p></div><img loading="lazy" src="assets/projets/mizan-article.webp" width="1360" height="850" alt="Article de loi retrouvé par Mizan, avec sa place exacte dans le Code"></article>
+  <article class="pilier"><div><h3>Applications métier</h3><p>Excel et Word deviennent un outil partagé, avec une seule saisie et un suivi clair.</p><p class="tech mono">Laravel · Symfony · FastAPI · PostgreSQL · MySQL</p></div><img loading="lazy" decoding="sync" src="assets/projets/factura-document.webp" width="1360" height="850" alt="Document généré par Factura"></article>
+  <article class="pilier"><div><h3>Web et mobile</h3><p>La même qualité, du grand écran au téléphone.</p><p class="tech mono">React · TypeScript · Angular · Vue.js · Flutter</p></div><img loading="lazy" decoding="sync" src="assets/projets/artisans-recherche.webp" width="1360" height="850" alt="Résultats de recherche d'Artisans.ma"></article>
+  <article class="pilier"><div><h3>Intelligence artificielle</h3><p>L'IA propose, la source prouve. Chaque réponse montre d'où elle vient.</p><p class="tech mono">Claude · RAG · analyse de documents</p></div><img loading="lazy" decoding="sync" src="assets/projets/mizan-article.webp" width="1360" height="850" alt="Article de loi retrouvé par Mizan, avec sa place exacte dans le Code"></article>
 </section>
 
 <section class="parcours" id="parcours" aria-labelledby="titre-parcours">
@@ -148,19 +146,41 @@
 </section>
 
 <section class="contact" id="contact" data-scene="contact" aria-labelledby="titre-contact">
-  <div class="scene3d">
-    <div class="anneau" data-anneau="contact">
-      <div class="perso"><img loading="lazy" src="assets/nathan-croises.webp" width="1450" height="1270" alt="Portrait de Nathan Princer Diffo, bras croisés"></div>
-    </div>
-  </div>
+  <div class="affiche"><img loading="lazy" decoding="sync" src="assets/nathan-affiche.webp" width="1440" height="1800" alt="Portrait de Nathan Princer Diffo, bras croisés, en chemise blanche"></div>
   <div class="contact-texte">
-    <h2 id="titre-contact" class="geant decoupe">Voilà ce que je sais faire.</h2>
-    <p class="chapeau">Une question, une idée ? Écrivez-moi.</p>
-    <div class="actions"><a class="btn btn-plein" href="mailto:diffoprincer@gmail.com">M'écrire</a><button class="btn btn-verre" id="copier" type="button">Copier mon e-mail</button><a class="btn btn-verre" href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a></div>
+    <h2 id="titre-contact" class="geant">Et si on en <em>parlait&nbsp;?</em></h2>
+    <p class="chapeau">Un poste à pourvoir ou une idée en tête : quinze minutes suffisent pour savoir si on peut avancer ensemble.</p>
+    <div class="portes">
+      <button type="button" data-discuter="recrute"><strong>Je recrute</strong><span>Parlons du poste et de l'équipe</span></button>
+      <button type="button" data-discuter="projet"><strong>J'ai un projet</strong><span>Parlons de votre idée</span></button>
+    </div>
+    <p class="directs"><a href="mailto:diffoprincer@gmail.com">M'écrire</a><button id="copier" type="button">Copier mon e-mail</button><a href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a></p>
     <p class="vh" role="status" id="copie-etat"></p>
   </div>
 </section>
 </main>
+
+<dialog class="discuter" aria-labelledby="disc-titre" data-lenis-prevent>
+  <form method="dialog" novalidate>
+    <button type="button" class="disc-fermer" data-quitter aria-label="Fermer">×</button>
+    <fieldset class="qui"><legend class="vh">Vous êtes</legend>
+      <label><input type="radio" name="qui" value="recrute" checked><span>Je recrute</span></label>
+      <label><input type="radio" name="qui" value="projet"><span>J'ai un projet</span></label>
+    </fieldset>
+    <h2 id="disc-titre"></h2>
+    <p><span id="disc-texte"></span> <a class="cv recrute" href="cv.pdf" target="_blank" rel="noopener">Voir mon CV</a></p>
+    <fieldset class="choix"><legend>Le jour qui vous arrange</legend><div id="disc-jours"></div></fieldset>
+    <fieldset class="choix"><legend>Le moment, à votre heure</legend><div>
+      <label><input type="radio" name="moment" value="le matin" checked><span>Matin</span></label>
+      <label><input type="radio" name="moment" value="l'après-midi"><span>Après-midi</span></label>
+      <label><input type="radio" name="moment" value="en fin de journée"><span>Fin de journée</span></label>
+    </div></fieldset>
+    <label class="champ">Votre nom<input id="disc-nom" type="text" autocomplete="name" maxlength="80"></label>
+    <label class="champ"><span id="disc-sujet"></span><textarea id="disc-mot" rows="2" maxlength="500"></textarea></label>
+    <div class="actions"><a class="btn btn-plein" id="disc-wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn btn-verre" id="disc-mail">Envoyer par e-mail</a></div>
+    <p class="disc-note">Votre message s'ouvre déjà rédigé, vous n'avez plus qu'à l'envoyer. Je vous réponds pour confirmer l'heure.</p>
+  </form>
+</dialog>
 
 <footer>
   <p>© 2026 Nathan Princer Diffo. Conçu et codé par moi.</p>
@@ -170,6 +190,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script defer src="script.js?v=20261225b"></script>
+<script defer src="script.js?v=20261225c"></script>
 </body>
 </html>

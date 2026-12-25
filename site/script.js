@@ -39,46 +39,41 @@
   boite.addEventListener('click', (e) => { if (e.target === boite) boite.close(); });
   boite.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') montrer(siteVu + 1); if (e.key === 'ArrowLeft') montrer(siteVu - 1); });
 
-  /* Écrans de verre autour de Nathan (scène de contact) */
-  const code = (t) => `<pre>${t}</pre>`;
-  const ecran = (n) => `<img src="${BASE}assets/projets/${n}.webp" alt="">`;
-  const VITRES = [
-    ecran('artisans'),
-    code("<b>const</b> equipe = await\n  comprendre(besoin)\n\n<b>return</b> outil\n  .simple()\n  .enLigne()"),
-    ecran('factura'),
-    ecran('hopetraders'),
-    code("Route::<b>post</b>(\n  '/factures',\n  [Facture::class,\n   'valider']\n)-><b>name</b>('ok');"),
-    ecran('mizan'),
-    ecran('rdv-sante'),
-  ];
-  const anneaux = {};
-  $$('.anneau').forEach((el) => {
-    const vitres = VITRES.map((html) => {
-      const d = document.createElement('div');
-      d.className = 'vitre';
-      d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = html;
-      el.append(d);
-      return d;
-    });
-    anneaux[el.dataset.anneau] = { perso: $('.perso', el), vitres };
-  });
-  function tourner(a, angle, temps, voileGauche) {
-    const large = innerWidth >= 900;
-    const R = large ? Math.min(innerWidth * 0.33, 620) : innerWidth * 0.5;
-    a.vitres.forEach((v, i) => {
-      const t = angle + (i / a.vitres.length) * Math.PI * 2;
-      const s = Math.sin(t), c = Math.cos(t);
-      // orbite inclinée : l'écran passe bas devant, haut derrière, jamais sur le visage
-      const y = c * innerHeight * (large ? 0.25 : 0.13) + (large ? 0 : innerHeight * 0.19) + Math.sin(temps * 0.8 + i * 2) * 9;
-      v.style.transform = `translate3d(${s * R}px,${y}px,${c * R * 0.85}px) rotateY(${-s * 42}deg) rotateX(${c * 7}deg)`;
-      let o = mix(0.4, 0.94, (c + 1) / 2);
-      if (large && s < -0.1) o *= mix(1, 0.12, voileGauche * borne(-s * 2));
-      v.style.opacity = o;
-    });
+  /* Discuter : le texte suit le visiteur, le message part déjà rédigé. Rien n'est enregistré. */
+  const disc = $('.discuter');
+  const TEXTES = EN ? {
+    recrute: ['Let’s talk about the role', 'The team, the stack, the way I work: fifteen minutes to see if we are a match.', 'The role or the company (optional)', 'I am hiring and would like to talk with you about a role.'],
+    projet: ['Tell me your idea', 'Even if it is still rough. In fifteen minutes, we see what is possible and where to start.', 'Your idea in one sentence (optional)', 'I would like to talk with you about a project.'],
+  } : {
+    recrute: ['Parlons du poste', 'L’équipe, les outils, ma façon de travailler : quinze minutes pour voir si on se correspond.', 'Le poste ou l’entreprise (facultatif)', 'Je recrute et j’aimerais échanger avec vous au sujet d’un poste.'],
+    projet: ['Racontez-moi votre idée', 'Même si elle est encore floue. En quinze minutes, on voit ce qui est possible et par où commencer.', 'Votre idée en une phrase (facultatif)', 'J’aimerais échanger avec vous au sujet d’un projet.'],
+  };
+  const valeur = (n) => $(`input[name=${n}]:checked`, disc).value;
+  function jours() {
+    const d = new Date(), l = [];
+    while (l.length < 5) {
+      d.setDate(d.getDate() + 1);
+      const ferie = d.getDate() === 1 && d.getMonth() === 0;
+      if (d.getDay() % 6 && !ferie) l.push(['long', 'short'].map((f) => d.toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { weekday: f, day: 'numeric', month: f }).replace(/ 1 /, EN ? ' 1 ' : ' 1er ')));
+    }
+    $('#disc-jours').innerHTML = l.map(([j, court], i) => `<label><input type="radio" name="jour" value="${j}" aria-label="${j}"${i ? '' : ' checked'}><span>${court.replace(/^./, (c) => c.toUpperCase())}</span></label>`).join('');
   }
-  // position de départ, aussi utilisée quand les animations sont réduites
-  Object.values(anneaux).forEach((a) => tourner(a, 0.75, 0, 1));
+  function message() {
+    const t = TEXTES[valeur('qui')], nom = $('#disc-nom').value.trim(), mot = $('#disc-mot').value.trim();
+    $('#disc-titre').textContent = t[0]; $('#disc-texte').textContent = t[1]; $('#disc-sujet').textContent = t[2];
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const quand = EN ? `I am available on ${valeur('jour')}, ${valeur('moment')}` : `Je suis disponible ${valeur('jour')}, ${valeur('moment')}`;
+    const m = [EN ? 'Hello Nathan,' : 'Bonjour Nathan,', t[3], mot, quand + (zone ? ` (${zone.replace(/_/g, ' ')}).` : '.'), nom].filter(Boolean).join('\n\n');
+    $('#disc-wa').href = 'https://wa.me/212660179871?text=' + encodeURIComponent(m);
+    $('#disc-mail').href = 'mailto:diffoprincer@gmail.com?subject=' + encodeURIComponent(t[0]) + '&body=' + encodeURIComponent(m);
+  }
+  $$('[data-discuter]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.discuter) $(`input[value=${b.dataset.discuter}]`, disc).checked = true;
+    jours(); message(); disc.showModal(); disc.scrollTop = 0; disc.dispatchEvent(new Event('ouverte'));
+  }));
+  disc.addEventListener('input', message);
+  disc.addEventListener('submit', (e) => e.preventDefault());
+  disc.addEventListener('click', (e) => { if (e.target === disc || e.target.closest('[data-quitter]')) disc.close(); });
 
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calme || !window.gsap || !window.ScrollTrigger) return;
@@ -93,8 +88,7 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    boite.addEventListener('ouverte', () => lenis.stop());
-    boite.addEventListener('close', () => lenis.start());
+    [boite, disc].forEach((d) => { d.addEventListener('ouverte', () => lenis.stop()); d.addEventListener('close', () => lenis.start()); });
   }
   const aller = (y) => (lenis ? lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }));
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -135,13 +129,13 @@
   }, { passive: true });
 
   /* Progression des scènes */
-  const p = { hero: 0, tunnel: 0, projets: 0, contact: 0 };
+  const p = { hero: 0, tunnel: 0, projets: 0 };
   const vu = {};
   $$('[data-scene]').forEach((s) => {
     const n = s.dataset.scene;
     ScrollTrigger.create({
       trigger: s,
-      start: n === 'contact' ? 'top bottom' : 'top top',
+      start: 'top top',
       end: 'bottom bottom',
       onUpdate: (t) => { p[n] = t.progress; },
       onRefresh: (t) => { p[n] = t.progress; },
@@ -151,21 +145,26 @@
 
   /* Ouverture */
   const texte = $('.hero-texte'), mots = $$('.mots span'), defile = $('.defile');
-  const film = $('.film'), voile = $('.voile'), video = $('video', film), vitrines = $$('.vitrines img');
+  const film = $('.film'), voile = $('.voile'), toile = $('canvas', film), pinceau = toile.getContext('2d'), video = document.createElement('video'), vitrines = $$('.vitrines img');
   const paysage = () => innerWidth >= 900 || innerWidth >= innerHeight * 0.8;
   // La vidéo est chargée en entier, puis le défilement choisit l'image affichée
-  let pret = false, image = 0;
+  // et la peint sur une toile : l'image précédente reste visible tant que la suivante n'est pas prête.
+  let pret = false, image = 0, vue = -1;
+  const IPS = 24;
+  video.muted = true; video.playsInline = true; video.preload = 'auto';
+  const peindre = () => { if (video.readyState >= 2) pinceau.drawImage(video, 0, 0, toile.width, toile.height); };
+  video.addEventListener('seeked', () => { if (pret) peindre(); });
   fetch(BASE + (paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4'))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
     .then((b) => {
       video.src = URL.createObjectURL(b);
-      video.addEventListener('loadeddata', () => { pret = true; }, { once: true });
+      video.addEventListener('loadeddata', () => { toile.width = video.videoWidth; toile.height = video.videoHeight; pret = true; }, { once: true });
       video.load();
       // iOS n'affiche les images qu'après une première lecture
-      return video.play().then(() => video.pause());
+      return video.play().then(() => { video.pause(); vue = -1; });
     })
     .catch(() => {}); // l'image fixe reste en place
-  function hero(t) {
+  function hero() {
     const q = p.hero, large = paysage();
     const sortie = part(q, 0.03, 0.15);
     texte.style.opacity = 1 - sortie;
@@ -175,8 +174,8 @@
     const centre = doux(part(q, 0.03, 0.22)), fin = doux(part(q, 0.86, 1));
     image += (part(q, 0, 0.9) - image) * 0.16;
     if (pret && !video.seeking) {
-      const cible = image * (video.duration - 0.05);
-      if (Math.abs(video.currentTime - cible) > 0.02) video.currentTime = cible;
+      const n = Math.round(image * (video.duration - 0.05) * IPS);
+      if (n !== vue) { vue = n; video.currentTime = (n + 0.5) / IPS; }
     }
     const dx = large ? mix(17, 0, centre) - souris.x : 0, dy = large ? -souris.y * 0.8 : -15 * centre;
     film.style.transform = `translate3d(${dx}vw,${dy}svh,0) scale(${(large ? 1.04 : mix(1, 1.12, centre)) + fin * 2.4})`;
@@ -188,7 +187,7 @@
       m.style.transform = `translateX(${mix(9, -9, k)}vw) scale(${mix(0.94, 1.04, k)})`;
       const cote = i % 2 ? -1 : 1, v = vitrines[i];
       v.style.opacity = o;
-      v.style.transform = `translate3d(${mix(-7, 5, k)}vw,${Math.sin(t * 0.8 + i) * 8}px,${mix(-260, 90, k)}px) rotateY(${cote * mix(38, 14, k) + souris.x * 6}deg) rotateX(${-souris.y * 4}deg)`;
+      v.style.transform = `translate3d(${mix(-7, 5, k)}vw,0px,${mix(-260, 90, k)}px) rotateY(${cote * mix(38, 14, k) + souris.x * 6}deg) rotateX(${-souris.y * 4}deg)`;
     });
   }
 
@@ -198,7 +197,7 @@
   const portes = Array.from({ length: 9 }, (_, i) => {
     const d = document.createElement('div');
     d.className = 'porte';
-    if (i > 1 && i < 8) d.innerHTML = `<img src="${BASE}assets/projets/${photos[i - 2]}.webp" alt="" style="${i % 2 ? 'left:3%' : 'right:3%'};${i % 3 ? 'top:14%' : 'bottom:9%'}">`;
+    if (i > 1 && i < 8) d.innerHTML = `<img src="${BASE}assets/projets/petit/${photos[i - 2]}.webp" alt="" decoding="sync" style="${i % 2 ? 'left:3%' : 'right:3%'};${i % 3 ? 'top:14%' : 'bottom:9%'}">`;
     couloir.append(d);
     return d;
   });
@@ -213,7 +212,7 @@
     const k = part(q, 0.02, 0.42);
     titreTunnel.style.transform = `scale(${mix(0.85, 3.2, k * k)})`;
     titreTunnel.style.opacity = 1 - part(k, 0.5, 0.95);
-    flash.style.opacity = part(q, 0.8, 0.93) * (1 - part(q, 0.94, 1));
+    flash.style.opacity = doux(part(q, 0.76, 0.98));
   }
 
   /* Projets */
@@ -253,10 +252,10 @@
       const ry = avant ? -d * 48 : -9 - borne(d) * 9;
       e.style.transform = `translate3d(${x}vw,calc(-54% - ${avant ? 0 : d * 5}vh),${z}px) rotateY(${ry + souris.x * 6}deg) rotateX(${-souris.y * 5}deg)`;
       e.style.opacity = avant ? 1 - part(-d, 0.45, 0.95) : borne(1 - d * 0.3) * (d > 3.2 ? 0 : 1);
-      e.style.filter = d > 0.05 ? `brightness(${mix(1, 0.4, borne(d))})` : '';
+      e.style.setProperty('--ombre', borne(d) * 0.6);
       e.style.setProperty('--rx', `${50 - souris.x * 40}%`);
       e.style.setProperty('--ry', `${20 - souris.y * 40}%`);
-      pr.style.zIndex = Math.round(50 - Math.abs(d) * 10);
+      pr.style.zIndex = N - i; // ordre fixe : le projet qui part reste devant
     });
   }
   large.addEventListener('change', () => {
@@ -265,45 +264,14 @@
     ScrollTrigger.refresh();
   });
 
-  /* Poussière lumineuse en profondeur */
-  const toile = $('#poussiere'), ctx = toile.getContext('2d');
-  let points = [], W, H;
-  const taille = () => {
-    const r = Math.min(devicePixelRatio, 1.5);
-    W = toile.width = innerWidth * r; H = toile.height = innerHeight * r;
-    points = Array.from({ length: innerWidth < 900 ? 70 : 170 }, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random(), Math.random() < 0.12]);
-  };
-  taille();
-  let dernierL = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== dernierL) { dernierL = innerWidth; taille(); } });
-  function poussiere() {
-    const v = 0.0006 + Math.min(0.03, Math.abs(lenis ? lenis.velocity : 0) * 0.00025);
-    ctx.clearRect(0, 0, W, H);
-    points.forEach((q) => {
-      q[2] -= v; if (q[2] <= 0.04) q[2] = 1;
-      const x = W / 2 + ((q[0] - souris.x * 0.04) / q[2]) * W * 0.4, y = H / 2 + ((q[1] - souris.y * 0.04) / q[2]) * H * 0.4;
-      if (x < 0 || x > W || y < 0 || y > H) return;
-      ctx.globalAlpha = (1 - q[2]) * 0.65;
-      ctx.fillStyle = q[3] ? '#f9a825' : '#6db6ff';
-      const r = (1 - q[2]) * 2.1 + 0.4;
-      ctx.fillRect(x, y, r, r + v * 900);
-    });
-  }
-
   /* Boucle unique */
-  gsap.ticker.add((t) => {
+  gsap.ticker.add(() => {
     souris.x += (souris.dx - souris.x) * 0.06;
     souris.y += (souris.dy - souris.y) * 0.06;
     halo.style.transform = `translate3d(${(souris.x + 1) * innerWidth / 2}px,${(souris.y + 1) * innerHeight / 2}px,0)`;
-    poussiere();
-    if (vu.hero) hero(t);
+    if (vu.hero) hero();
     if (vu.tunnel) tunnel();
     if (vu.projets) galerie();
-    if (vu.contact) {
-      const el = $('[data-anneau=contact]');
-      el.style.transform = `rotateY(${souris.x * 5}deg) rotateX(${-souris.y * 3}deg)`;
-      tourner(anneaux.contact, p.contact * Math.PI * 1.4 + t * 0.06, t, 1);
-    }
   });
 
   /* Textes */
@@ -324,9 +292,9 @@
   const mm = gsap.matchMedia();
   mm.add('(min-width:900px)', () => {
     // le mur se redresse, chaque colonne arrive avec son propre retard
-    $$('.mur li').forEach((el, i) => gsap.from(el, { y: 130 + (i % 4) * 70, rotateX: -32, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.mur', start: `top+=${Math.floor(i / 4) * 300} 98%`, end: `top+=${Math.floor(i / 4) * 300} 42%`, scrub: true } }));
+    $$('.mur li').forEach((el, i) => gsap.from(el, { y: 90 + (i % 4) * 50, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.mur', start: `top+=${Math.floor(i / 4) * 300} 98%`, end: `top+=${Math.floor(i / 4) * 300} 42%`, scrub: true } }));
     $$('.pilier').forEach((el, i, tous) => {
-      if (i < tous.length - 1) gsap.to(el, { scale: 0.92, filter: 'brightness(.45)', ease: 'none', scrollTrigger: { trigger: tous[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
+      if (i < tous.length - 1) gsap.to(el, { scale: 0.92, '--ombre': 0.55, ease: 'none', scrollTrigger: { trigger: tous[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
     });
   });
   mm.add('(max-width:899px)', () => {
@@ -342,6 +310,10 @@
     b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.4 }); });
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,.45)' }));
   });
+
+  // Toutes les images sont prêtes avant qu'on arrive dessus : aucune n'apparaît d'un coup
+  const charger = () => $$('img[loading=lazy]').forEach((im) => { im.loading = 'eager'; });
+  if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
