@@ -43,16 +43,16 @@ if (!existsSync(SOURCE)) throw new Error(`Photo introuvable : ${SOURCE}`);
  * Deux cadrages, sur une source de 800 x 800. La différence n'est pas
  * esthétique, elle vient de la taille d'affichage.
  *
- * `icone`  — 460 px : tête entière avec un peu d'air. Retenu après comparaison
- *            de quatre largeurs à taille réelle ; plus serré (330 px), il coupe
+ * `icone`  — 600 px : tête entière avec un peu d'air. Retenu après comparaison
+ *            de plusieurs largeurs à taille réelle ; plus serré, il coupe
  *            le haut du crâne et étouffe l'image à toutes les tailles.
- * `avatar` — 565 px : tête et épaules, veste comprise. À 36 px dans la barre on
+ * `avatar` — 735 px : tête et épaules, chemise comprise. À 36 px dans la barre on
  *            a la place d'un vrai portrait, et il se lit mieux qu'un gros plan.
  *            C'est aussi le cadrage du portrait du carrousel LinkedIn.
  */
 const CADRAGES = {
-  icone: { left: 170, top: 60, width: 460, height: 460 },
-  avatar: { left: 118, top: 55, width: 565, height: 565 },
+  icone: { left: 108, top: 105, width: 600, height: 600 },
+  avatar: { left: 40, top: 65, width: 735, height: 735 },
 };
 
 /** Rend la photo à la taille demandée, sans retouche de couleur. */

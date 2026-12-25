@@ -67,7 +67,7 @@ const IDENTITE = {
 };
 
 /* ── La photo, découpée en rond et intégrée en base64 ─────────────────────── */
-const CADRAGE = { left: 118, top: 55, width: 565, height: 565 };
+const CADRAGE = { left: 40, top: 65, width: 735, height: 735 };
 
 async function photoRonde(taille) {
   const src = join(RACINE, 'public', 'profile.jpg');

@@ -131,10 +131,12 @@ const { default: CARROUSEL } = await import(pathToFileURL(source).href);
  *   une fois le masque circulaire appliqué, et colle le menton au bord.
  *
  * Celui-ci laisse de l'air au-dessus de la tête et descend jusqu'aux épaules.
+ * Valeurs recalées en décembre 2026 sur la nouvelle photo, où le visage occupe
+ * plus de place ; les mesures ci-dessus portent sur la précédente.
  * Il reste lisible à 56 px comme à 190 px : un seul cadrage suffit donc pour
  * les deux usages.
  */
-const CADRAGE = { left: 118, top: 55, width: 565, height: 565 };
+const CADRAGE = { left: 40, top: 65, width: 735, height: 735 };
 
 async function photoRonde(taille) {
   const src = join(RACINE, 'public', 'profile.jpg');
