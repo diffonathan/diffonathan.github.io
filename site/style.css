@@ -203,6 +203,10 @@ footer a{display:inline-block;padding:.6rem 0;margin-right:1.6rem}footer a:hover
  .pilier{grid-template-columns:1fr}
  .parcours li{grid-template-columns:1fr}.parcours time{grid-row:auto}
  .grille{grid-template-columns:1fr}
+ /* Captures cadrées pour téléphone, déjà à la palette : aucun filtre à recalculer pendant le défilement */
+ .ecran{background:linear-gradient(150deg,#dcc8a4,#c9b089);aspect-ratio:16/10}
+ .ecran img,.ecran img[src*=tasswiya]{filter:none;transition:none;height:100%;object-fit:cover}
+ .projet:is(:hover,:focus-within) .ecran img{transform:none}
 }
 
 /* Sites vitrines concept */

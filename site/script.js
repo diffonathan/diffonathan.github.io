@@ -234,7 +234,7 @@
     });
   });
   mm.add('(max-width:899px)', () => {
-    $$('.projet .ecran').forEach((el) => gsap.from(el, { rotateX: 28, y: 60, scale: 0.92, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 55%', scrub: true } }));
+    $$('.projet .ecran').forEach((el) => gsap.from(el, { y: 36, duration: 0.7, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 96%' } }));
   });
 
   /* Navigation qui s'efface en descendant */
@@ -250,6 +250,12 @@
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,.45)' }));
   });
 
+  // Téléphone : les captures des projets n'attendent pas la fin du chargement de l'accueil
+  if (matchMedia('(max-width:899px)').matches) {
+    $$('.projet img').forEach((im) => { im.loading = 'eager'; });
+    const proche = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.fetchPriority = 'high'; e.target.loading = 'eager'; proche.unobserve(e.target); } }), { rootMargin: '1500px 0px' });
+    $$('img[loading=lazy]').forEach((im) => proche.observe(im));
+  }
   // Toutes les images sont prêtes avant qu'on arrive dessus : aucune n'apparaît d'un coup
   const charger = () => $$('img[loading=lazy]').forEach((im) => { im.loading = 'eager'; });
   if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
