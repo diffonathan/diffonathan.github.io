@@ -144,8 +144,8 @@
     new IntersectionObserver(([e]) => { vu[n] = e.isIntersecting; }).observe(s);
   });
 
-  /* Ouverture */
-  const texte = $('.hero-texte'), mots = $$('.mots span'), defile = $('.defile');
+  /* Séquence sous l'accueil : l'avatar tourne au défilement */
+  const mots = $$('.mots span');
   const film = $('.film'), voile = $('.voile'), toile = $('canvas', film), pinceau = toile.getContext('2d'), video = document.createElement('video'), vitrines = $$('.vitrines img');
   const paysage = () => innerWidth >= 900 || innerWidth >= innerHeight * 0.8;
   // La vidéo est chargée en entier, puis le défilement choisit l'image affichée
@@ -155,7 +155,7 @@
   video.muted = true; video.playsInline = true; video.preload = 'auto';
   const peindre = () => { if (video.readyState >= 2) pinceau.drawImage(video, 0, 0, toile.width, toile.height); };
   video.addEventListener('seeked', () => { if (pret) peindre(); });
-  fetch(BASE + (paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4'))
+  const chargerFilm = () => fetch(BASE + (paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4'))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
     .then((b) => {
       video.src = URL.createObjectURL(b);
@@ -165,25 +165,23 @@
       return video.play().then(() => { video.pause(); vue = -1; });
     })
     .catch(() => {}); // l'image fixe reste en place
+  // Les clips de l'accueil passent d'abord
+  const apres = () => setTimeout(chargerFilm, 1500);
+  if (document.readyState === 'complete') apres(); else addEventListener('load', apres, { once: true });
   function hero() {
     const q = p.hero, large = paysage();
-    const sortie = part(q, 0.03, 0.15);
-    texte.style.opacity = 1 - sortie;
-    texte.style.transform = `translateY(${-sortie * 90}px)`;
-    texte.style.visibility = sortie >= 1 ? 'hidden' : '';
-    defile.style.opacity = 1 - part(q, 0, 0.06);
-    const centre = doux(part(q, 0.03, 0.22)), fin = doux(part(q, 0.86, 1));
+    const fin = doux(part(q, 0.86, 1));
     image += (part(q, 0, 0.9) - image) * 0.16;
     if (pret && !video.seeking) {
       const n = Math.round(image * (video.duration - 0.05) * IPS);
       if (n !== vue) { vue = n; video.currentTime = (n + 0.5) / IPS; }
     }
-    const dx = large ? mix(17, 0, centre) - souris.x : 0, dy = large ? -souris.y * 0.8 : -15 * centre;
-    film.style.transform = `translate3d(${dx}vw,${dy}svh,0) scale(${(large ? 1.04 : mix(1, 1.12, centre)) + fin * 2.4})`;
+    const dx = large ? -souris.x : 0, dy = large ? -souris.y * 0.8 : -15;
+    film.style.transform = `translate3d(${dx}vw,${dy}svh,0) scale(${(large ? 1.04 : 1.12) + fin * 2.4})`;
     film.style.opacity = 1 - part(q, 0.94, 1);
-    voile.style.opacity = large ? mix(1, 0.25, centre) : 1;
+    voile.style.opacity = large ? 0.25 : 1;
     mots.forEach((m, i) => {
-      const a = 0.17 + i * 0.235, k = part(q, a, a + 0.235), o = k <= 0 || k >= 1 ? 0 : Math.min(1, k * 5, (1 - k) * 5);
+      const a = 0.02 + i * 0.29, k = part(q, a, a + 0.29), o = k <= 0 || k >= 1 ? 0 : Math.min(1, k * 5, (1 - k) * 5);
       m.style.opacity = o;
       m.style.transform = `translateX(${mix(9, -9, k)}vw) scale(${mix(0.94, 1.04, k)})`;
       const cote = i % 2 ? -1 : 1, v = vitrines[i];
@@ -278,7 +276,7 @@
   /* Textes */
   const h1 = decouper($('h1'), true);
   gsap.from(h1, { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: 0.05, delay: 0.15 });
-  gsap.from('.hero-texte > :not(h1)', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.55 });
+  gsap.from('.accueil-texte > :not(h1)', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.55 });
   $$('.decoupe').forEach((el) => gsap.from(decouper(el, true), { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: { trigger: el, start: 'top 85%' } }));
   const eclaire = $('.eclaire');
   gsap.to(decouper(eclaire, false), { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: eclaire, start: 'top 78%', end: 'bottom 48%', scrub: true } });
