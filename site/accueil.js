@@ -4,6 +4,7 @@
      tourné vers le visiteur tant qu'elle est là ;
    - la souris s'arrête ou s'en va : il se remet au travail ;
    - écran tactile : le salut se joue une fois, puis à chaque toucher ;
+   - pendant l'intro (intro.js) il travaille ; quand la lumière s'allume, il salue ;
    - animations réduites ou économie de données : une image fixe.
    Clips et planche du regard produits par portfolio-hero/web.py. */
 (() => {
@@ -33,6 +34,8 @@
     image.append(v);
     videos[clip] = v;
   }
+  const dansLeNoir = () => document.documentElement.classList.contains('intro');
+  let pret = false, salut = false; // salut : celui de l'intro, joué jusqu'au bout
   let actuel = null, affichee = null, couche = 1, visible = true;
 
   function montrer(v) {
@@ -117,6 +120,7 @@
       // un pointeur immobile émet aussi des évènements quand la page défile
       if (e.pointerType !== 'mouse' || (e.clientX === x && e.clientY === y)) return;
       x = e.clientX; y = e.clientY;
+      if (salut || dansLeNoir()) return;
       const r = scene.getBoundingClientRect(), t = performance.now();
       part = (x - r.left) / r.width;
       bouge = t;
@@ -130,11 +134,16 @@
     });
     section.addEventListener('pointerleave', () => {
       part = -1; surLui = false;
+      if (salut) return;
       if (actuel === 'centre') remettre();
     });
   } else scene.addEventListener('click', () => { if (actuel === 'travail') jouer('centre'); });
 
-  videos.centre.addEventListener('ended', () => { if (!souris) setTimeout(() => { if (actuel === 'centre') remettre(); }, PAUSE_TACTILE); });
+  videos.centre.addEventListener('ended', () => {
+    if (!souris || salut) setTimeout(() => { if (actuel === 'centre' && !surLui) remettre(); }, PAUSE_TACTILE);
+    salut = false;
+  });
+  document.addEventListener('lumiere', () => { salut = true; if (pret) jouer('centre'); });
   videos.retour.addEventListener('ended', () => {
     if (actuel !== 'retour') return;
     if (part >= 0 && performance.now() - bouge < 4000) { dessus = performance.now(); montrer(videos.travail); videos.travail.currentTime = 0; regarder(); } else jouer('travail');
@@ -144,8 +153,10 @@
   // Après le chargement de la page : l'image fixe suffit au premier affichage
   function demarrer() {
     for (const [clip, v] of Object.entries(videos)) v.src = BASE + clip + '.mp4';
+    pret = true;
+    if (salut) return jouer('centre');
     jouer('travail');
-    if (!souris) setTimeout(() => { if (actuel === 'travail') jouer('centre'); }, 1200);
+    if (!souris && !dansLeNoir()) setTimeout(() => { if (actuel === 'travail') jouer('centre'); }, 1200);
   }
   if (document.readyState === 'complete') demarrer(); else addEventListener('load', demarrer, { once: true });
 
