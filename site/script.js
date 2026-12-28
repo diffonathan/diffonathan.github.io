@@ -130,7 +130,7 @@
   }, { passive: true });
 
   /* Progression des scènes */
-  const p = { hero: 0, tunnel: 0, projets: 0 };
+  const p = { hero: 0 };
   const vu = {};
   $$('[data-scene]').forEach((s) => {
     const n = s.dataset.scene;
@@ -146,122 +146,61 @@
 
   /* Séquence sous l'accueil : l'avatar tourne au défilement */
   const mots = $$('.mots span');
-  const film = $('.film'), voile = $('.voile'), toile = $('canvas', film), pinceau = toile.getContext('2d'), video = document.createElement('video'), vitrines = $$('.vitrines img');
+  const film = $('.film'), voile = $('.voile'), toile = $('canvas', film), pinceau = toile.getContext('2d');
   const paysage = () => innerWidth >= 900 || innerWidth >= innerHeight * 0.8;
-  // La vidéo est chargée en entier, puis le défilement choisit l'image affichée
-  // et la peint sur une toile : l'image précédente reste visible tant que la suivante n'est pas prête.
-  let pret = false, image = 0, vue = -1;
-  const IPS = 24;
-  video.muted = true; video.playsInline = true; video.preload = 'auto';
-  const peindre = () => { if (video.readyState >= 2) pinceau.drawImage(video, 0, 0, toile.width, toile.height); };
-  video.addEventListener('seeked', () => { if (pret) peindre(); });
-  const chargerFilm = () => fetch(BASE + (paysage() ? 'assets/avatar.mp4' : 'assets/avatar-mobile.mp4'))
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-    .then((b) => {
-      video.src = URL.createObjectURL(b);
-      video.addEventListener('loadeddata', () => { toile.width = video.videoWidth; toile.height = video.videoHeight; pret = true; }, { once: true });
-      video.load();
-      // iOS n'affiche les images qu'après une première lecture
-      return video.play().then(() => { video.pause(); vue = -1; });
+  // Une suite d'images plutôt qu'une vidéo : chercher une image dans une vidéo prend
+  // jusqu'à 400 ms, la séquence paraissait figée. Tout tient dans un fichier :
+  // nombre d'images, durée, puis (instant, taille) de chacune, puis les images WebP.
+  let sequence = null, image = 0, vue = -1, occupe = 0;
+  const chargerFilm = () => fetch(BASE + (paysage() ? 'assets/sequence.bin' : 'assets/sequence-mobile.bin'))
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then((t) => {
+      const v = new DataView(t), n = v.getUint32(0, true), images = [];
+      for (let i = 0, o = 8 + n * 8; i < n; i++) {
+        const taille = v.getUint32(12 + i * 8, true);
+        images.push({ t: v.getUint32(8 + i * 8, true), blob: new Blob([new Uint8Array(t, o, taille)], { type: 'image/webp' }) });
+        o += taille;
+      }
+      sequence = { duree: v.getUint32(4, true) - 1, images };
     })
     .catch(() => {}); // l'image fixe reste en place
-  // Les clips de l'accueil passent d'abord
-  const apres = () => setTimeout(chargerFilm, 1500);
-  if (document.readyState === 'complete') apres(); else addEventListener('load', apres, { once: true });
+  let demande = 0, peinte = 0;
+  function montrerImage(i) {
+    if (i === vue || occupe > 1) return;
+    vue = i; occupe++;
+    const moi = ++demande;
+    createImageBitmap(sequence.images[i].blob).then((b) => {
+      if (moi > peinte) {
+        peinte = moi;
+        if (toile.width !== b.width) { toile.width = b.width; toile.height = b.height; }
+        pinceau.drawImage(b, 0, 0);
+      }
+      b.close();
+    }).catch(() => {}).finally(() => { occupe--; });
+  }
+  // Chargée à l'approche : les clips de l'accueil passent d'abord
+  const approche = new IntersectionObserver(([e]) => { if (e.isIntersecting) { approche.disconnect(); chargerFilm(); } }, { rootMargin: '250% 0px' });
+  approche.observe(film);
   function hero() {
     const q = p.hero, large = paysage();
     const fin = doux(part(q, 0.86, 1));
     image += (part(q, 0, 0.9) - image) * 0.16;
-    if (pret && !video.seeking) {
-      const n = Math.round(image * (video.duration - 0.05) * IPS);
-      if (n !== vue) { vue = n; video.currentTime = (n + 0.5) / IPS; }
+    if (sequence) {
+      const t = image * sequence.duree;
+      let i = sequence.images.findIndex((x) => x.t > t);
+      montrerImage(i < 0 ? sequence.images.length - 1 : Math.max(0, i - 1));
     }
     const dx = large ? -souris.x : 0, dy = large ? -souris.y * 0.8 : -15;
     film.style.transform = `translate3d(${dx}vw,${dy}svh,0) scale(${(large ? 1.04 : 1.12) + fin * 2.4})`;
     film.style.opacity = 1 - part(q, 0.94, 1);
-    voile.style.opacity = large ? 0.25 : 1;
+    film.parentNode.style.setProperty('--sortie', part(q, 0.93, 0.99));
+    voile.style.opacity = (large ? 0.25 : 1) * (1 - part(q, 0.9, 0.98));
     mots.forEach((m, i) => {
       const a = 0.02 + i * 0.29, k = part(q, a, a + 0.29), o = k <= 0 || k >= 1 ? 0 : Math.min(1, k * 5, (1 - k) * 5);
       m.style.opacity = o;
       m.style.transform = `translateX(${mix(9, -9, k)}vw) scale(${mix(0.94, 1.04, k)})`;
-      const cote = i % 2 ? -1 : 1, v = vitrines[i];
-      v.style.opacity = o;
-      v.style.transform = `translate3d(${mix(-7, 5, k)}vw,0px,${mix(-260, 90, k)}px) rotateY(${cote * mix(38, 14, k) + souris.x * 6}deg) rotateX(${-souris.y * 4}deg)`;
     });
   }
-
-  /* Traversée de l'écran */
-  const couloir = $('.couloir'), titreTunnel = $('.tunnel-titre'), flash = $('.flash');
-  const PAS = 760, photos = ['artisans', 'mizan', 'factura', 'rdv-sante', 'hopetraders', 'tasswiya-regle'];
-  const portes = Array.from({ length: 9 }, (_, i) => {
-    const d = document.createElement('div');
-    d.className = 'porte';
-    if (i > 1 && i < 8) d.innerHTML = `<img src="${BASE}assets/projets/petit/${photos[i - 2]}.webp" alt="" decoding="sync" style="${i % 2 ? 'left:3%' : 'right:3%'};${i % 3 ? 'top:14%' : 'bottom:9%'}">`;
-    couloir.append(d);
-    return d;
-  });
-  function tunnel() {
-    const q = p.tunnel, avance = doux(q) * PAS * 9;
-    couloir.style.perspectiveOrigin = `${50 + souris.x * 7}% ${50 + souris.y * 7}%`;
-    portes.forEach((d, i) => {
-      const z = avance - i * PAS - 260;
-      d.style.transform = `translate3d(0,0,${Math.min(z, 860)}px) rotate(${(z / PAS) * 2.2}deg)`;
-      d.style.opacity = z > 840 ? 0 : borne((z + 4200) / 3400) * borne((860 - z) / 380);
-    });
-    const k = part(q, 0.02, 0.42);
-    titreTunnel.style.transform = `scale(${mix(0.85, 3.2, k * k)})`;
-    titreTunnel.style.opacity = 1 - part(k, 0.5, 0.95);
-    flash.style.opacity = doux(part(q, 0.76, 0.98));
-  }
-
-  /* Projets */
-  const projets = $$('.projet'), reperes = $('.reperes'), section = $('.projets');
-  const large = matchMedia('(min-width:900px)');
-  let actif = -1;
-  const boutons = projets.map((pr, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', $('h3', pr).textContent);
-    b.addEventListener('click', () => {
-      const course = section.offsetHeight - innerHeight;
-      aller(section.getBoundingClientRect().top + scrollY + course * positionDe(i));
-    });
-    reperes.append(b);
-    return b;
-  });
-  // chaque projet garde l'avant-scène un moment avant de laisser sa place
-  const N = projets.length;
-  const positionDe = (i) => (i + 0.5) / N;
-  function curseurProjet(q) {
-    const x = borne(q * N, 0, N - 0.001), i = Math.floor(x), f = x - i;
-    return i + doux(part(f, 0.72, 1)) * 0.5 - (1 - doux(part(f, 0, 0.28))) * 0.5;
-  }
-  function galerie() {
-    if (!large.matches) return;
-    const c = Math.max(0, Math.min(N - 1, curseurProjet(p.projets)));
-    const a = Math.round(c);
-    if (a !== actif) {
-      actif = a;
-      projets.forEach((pr, i) => { pr.classList.toggle('actif', i === a); $('.infos', pr).inert = i !== a; });
-      boutons.forEach((b, i) => (i === a ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-    }
-    projets.forEach((pr, i) => {
-      const d = i - c, e = pr.firstElementChild, avant = d < 0;
-      const x = avant ? d * 85 : d * 13, z = avant ? -d * 260 : -d * 620;
-      const ry = avant ? -d * 48 : -9 - borne(d) * 9;
-      e.style.transform = `translate3d(${x}vw,calc(-54% - ${avant ? 0 : d * 5}vh),${z}px) rotateY(${ry + souris.x * 6}deg) rotateX(${-souris.y * 5}deg)`;
-      e.style.opacity = avant ? 1 - part(-d, 0.45, 0.95) : borne(1 - d * 0.3) * (d > 3.2 ? 0 : 1);
-      e.style.setProperty('--ombre', borne(d) * 0.6);
-      e.style.setProperty('--rx', `${50 - souris.x * 40}%`);
-      e.style.setProperty('--ry', `${20 - souris.y * 40}%`);
-      pr.style.zIndex = N - i; // ordre fixe : le projet qui part reste devant
-    });
-  }
-  large.addEventListener('change', () => {
-    actif = -1;
-    projets.forEach((pr) => { pr.firstElementChild.removeAttribute('style'); $('.infos', pr).inert = false; });
-    ScrollTrigger.refresh();
-  });
 
   /* Boucle unique */
   gsap.ticker.add(() => {
@@ -269,8 +208,6 @@
     souris.y += (souris.dy - souris.y) * 0.06;
     halo.style.transform = `translate3d(${(souris.x + 1) * innerWidth / 2}px,${(souris.y + 1) * innerHeight / 2}px,0)`;
     if (vu.hero) hero();
-    if (vu.tunnel) tunnel();
-    if (vu.projets) galerie();
   });
 
   /* Textes */
@@ -290,8 +227,8 @@
 
   const mm = gsap.matchMedia();
   mm.add('(min-width:900px)', () => {
-    // le mur se redresse, chaque colonne arrive avec son propre retard
-    $$('.mur li').forEach((el, i) => gsap.from(el, { y: 90 + (i % 4) * 50, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.mur', start: `top+=${Math.floor(i / 4) * 300} 98%`, end: `top+=${Math.floor(i / 4) * 300} 42%`, scrub: true } }));
+    $$('.mur li').forEach((el, i) => gsap.from(el, { y: 70 + (i % 2) * 70, opacity: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 62%', scrub: true } }));
+    $$('.projet').forEach((el, i) => gsap.from(el, { y: 60, opacity: 0, duration: 0.9, delay: (i % 3) * 0.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
     $$('.pilier').forEach((el, i, tous) => {
       if (i < tous.length - 1) gsap.to(el, { scale: 0.92, '--ombre': 0.55, ease: 'none', scrollTrigger: { trigger: tous[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
     });
@@ -303,6 +240,9 @@
   /* Navigation qui s'efface en descendant */
   const nav = $('.nav');
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => nav.classList.toggle('cache', s.direction === 1 && s.scroll() > 200) });
+
+  // Texte clair quand la barre passe sur une scène brune
+  $$('.hero, .contact').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 60px', end: s.matches('.hero') ? 'bottom bottom' : 'bottom top', onToggle: (t) => nav.classList.toggle('sombre', t.isActive) }));
 
   /* Boutons légèrement magnétiques */
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.btn').forEach((b) => {

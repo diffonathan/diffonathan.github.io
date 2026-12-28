@@ -8,11 +8,9 @@
    Clips et planche du regard produits par portfolio-hero/web.py. */
 (() => {
   const section = document.querySelector('.accueil'), scene = section.querySelector('.scene');
-  const nav = document.querySelector('.nav');
+
   const BASE = (document.documentElement.lang === 'en' ? '../' : '') + 'assets/accueil/';
 
-  // La barre de navigation passe en texte sombre tant qu'elle est sur le fond crème
-  new IntersectionObserver(([e]) => nav.classList.toggle('clair', e.isIntersecting), { rootMargin: '-40px 0px -95% 0px' }).observe(section);
 
   const bulles = [...scene.querySelectorAll('.bulle')];
   const dire = (clip) => bulles.forEach((b) => b.classList.toggle('visible', b.dataset.pour === clip));
