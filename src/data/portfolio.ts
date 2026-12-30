@@ -104,7 +104,7 @@ export interface ExperienceItem {
   missions: string[]
 }
 
-/** Une façon de travailler ensemble (freelance, salariat à distance, sur site). */
+/** Une façon de travailler ensemble (sur site, hybride, à distance). */
 export interface Modalite {
   label: string
   detail: string
@@ -130,7 +130,7 @@ export const identity = {
   telephoneAffiche: '+212 660 179 871',
   email: 'diffoprincer@gmail.com', // adresse PERSONNELLE — le portfolio ne
   // relève pas de MBO Services, l'adresse professionnelle n'y a pas sa place.
-  availabilityBadge: 'Disponible — freelance ou salarié, sur site, hybride ou à distance',
+  availabilityBadge: 'Disponible — sur site, hybride ou à distance',
   // Générés par `npm run cv` depuis src/data/cv.json et cv-en.json — ne jamais
   // éditer les PDF à la main, ils sont écrasés à chaque génération.
   cvUrl: `${BASE}cv.pdf`,
@@ -677,9 +677,9 @@ export const servicesSection = {
 /**
  * Trois périodes qui s’enchaînent, sans chevauchement.
  *
- * Les dates précédentes (« Indépendant 2024 — Aujourd’hui » et « MBO Services
+ * Les dates précédentes (« 2024 — Aujourd’hui » et « MBO Services
  * 2023 — Aujourd’hui ») se recouvraient sur deux ans et se contredisaient : la
- * chronologie réelle est IAWEB.DEV, puis la prestation Hope Traders Academy,
+ * chronologie réelle est IAWEB.DEV, puis Hope Traders Academy,
  * puis MBO Services. Doit rester alignée sur src/data/cv.json.
  */
 export const experience: ExperienceItem[] = [
@@ -695,8 +695,8 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Développeur Full Stack indépendant',
-    company: 'Hope Traders Academy — prestation',
+    role: 'Développeur Full Stack',
+    company: 'Hope Traders Academy — organisme de formation',
     period: '2026',
     missions: [
       'Trois produits web livrés de bout en bout, chacun avec son site de présentation et son application.',
@@ -747,10 +747,6 @@ export const contact = {
 export const disponibilite = {
   title: 'Travailler ensemble',
   items: [
-    {
-      label: 'Freelance',
-      detail: 'Mission au forfait ou en régie, de la conception à la mise en production.',
-    },
     {
       label: 'Sur site',
       detail: 'Dans vos locaux, aux horaires de l’équipe — y compris pour les phases de cadrage et les mises en production.',
