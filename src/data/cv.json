@@ -1,9 +1,9 @@
 {
   "nom": "Nathan Princer Diffo",
-  "titre": "Développeur Full Stack — Digitalisation des processus métier",
-  "accroche": "Je transforme des processus qui vivent dans Excel et Word en applications que les équipes utilisent chaque jour. *Dix applications et sites que j'ai livrés sont en ligne*, dont quatre au code entièrement ouvert.",
+  "titre": "Développeur Full Stack — Laravel, React, Node.js",
+  "accroche": "Je conçois, développe et mets en ligne des applications web, de l'interface à la base de données. *Je remplace des fichiers Excel et des tâches manuelles par des outils que les équipes utilisent chaque jour.*",
   "contact": {
-    "lieu": "",
+    "lieu": "Maroc",
     "telephone": "+212 660 179 871",
     "email": "diffoprincer@gmail.com",
     "site": "diffonathan.github.io",
@@ -30,61 +30,67 @@
           "sousTitre": "Société de services informatiques",
           "meta": "avril – septembre 2026",
           "lignes": [
-            "Deux activités vivaient dans des Excel partagés et des modèles Word recopiés à la main : les appels d'offres et le recrutement. *J'ai conçu, développé et mis en service les deux applications qui les remplacent.*",
-            "La date limite et le périmètre se cherchaient à la main dans des dossiers de centaines de pages, parfois scannés. L'outil les retrouve et *montre le passage exact d'où il les tire*.",
-            "*L'équipe RH a basculé sans changer ses habitudes* — le suivi reprend les colonnes exactes de l'ancien tableur et s'exporte au même format."
+            "*Deux applications métier conçues, développées et mises en service* pour remplacer Excel et Word : les appels d'offres et le recrutement.",
+            "L'outil d'appels d'offres retrouve la date limite et le périmètre dans de longs documents, et *montre le passage d'où il les tire*.",
+            "Le suivi de recrutement reprend les colonnes de l'ancien tableur : l'équipe RH a gardé ses habitudes.",
+            "API en Python (FastAPI), interface JavaScript, Docker, Linux."
           ]
         },
         {
-          "titre": "Hope Traders Academy — Développeur Full Stack indépendant",
-          "sousTitre": "Prestation · organisme de formation",
+          "titre": "Hope Traders Academy — Développeur Full Stack",
+          "sousTitre": "Organisme de formation",
           "meta": "2026",
           "lignes": [
-            "*Trois produits web livrés de bout en bout*, chacun avec son site et son application — détaillés plus bas.",
-            "*Chatbots et automatisations* : réponses aux questions courantes, publication sur les réseaux, séquences d'e-mails — avec n8n, Make, Zapier et SendPulse *plutôt que du code*, pour que le client les modifie lui-même.",
-            "Chaque outil est exploité directement par le client, sans intervention technique au quotidien."
+            "*Trois produits web livrés de bout en bout en React et TypeScript*, dont une plateforme de formation avec espace membres et abonnement Stripe.",
+            "Automatisation des réponses courantes et des e-mails avec n8n, Make et Zapier."
           ]
         },
         {
-          "titre": "IAWEB.DEV — Développeur Web Full Stack",
-          "sousTitre": "Prestation pour Bailey Assurances, CRFPE, Interloc",
+          "titre": "IAWEB.DEV — Développeur Web et Mobile",
+          "sousTitre": "Projets pour Bailey Assurances, CRFPE, Interloc",
           "meta": "2023 – 2025",
           "lignes": [
-            "Applications web sur mesure pour trois clients, de l'interface à la base de données.",
-            "Sites vitrines et boutiques en ligne à partir de maquettes fournies ; travail avec les pôles design et marketing, en méthode agile."
+            "*Applications web en Laravel* pour le CRFPE et Bailey Assurances ; logiciel interne en React.",
+            "Application mobile Flutter pour Interloc, associée à une application web.",
+            "Travail avec les pôles design et marketing, en méthode agile."
           ]
         }
       ]
     },
     {
       "id": "realisations",
-      "titre": "Ce que j'ai livré",
+      "titre": "Réalisations",
       "entrees": [
         {
-          "titre": "Factura — facturation conforme au Maroc",
+          "titre": "Dix sites vitrines animés — Astro et TypeScript",
+          "sousTitre": "Projets de démonstration · en ligne",
+          "lien": "diffonathan.github.io",
+          "lignes": [
+            "Réservation, devis et boutique pour des marques inventées. *Animations sur mesure*, API commune sur Cloudflare Workers."
+          ]
+        },
+        {
+          "titre": "RDV Santé — rendez-vous et file d'attente",
+          "sousTitre": "Projet personnel · code public",
+          "lien": "github.com/diffonathan/rdv-sante",
+          "lignes": [
+            "Java 21, Spring Boot, Angular, Apache Kafka et PostgreSQL. *Quatre services qui échangent des événements* : si l'un tombe, les autres continuent."
+          ]
+        },
+        {
+          "titre": "Factura — facturation au Maroc",
           "sousTitre": "Projet personnel · code public · en ligne",
           "lien": "github.com/diffonathan/factura",
           "lignes": [
-            "PHP 8.4, Laravel 13, Vue 3 et PostgreSQL. *Le numéro légal est réservé dans la même transaction que la facture* : un échec ne consomme rien, et la série reste sans trou.",
-            "La base refuse elle-même deux factures au même numéro, la réécriture d'un document émis ou un encaissement supérieur au dû. *103 tests, 246 assertions.*"
+            "Laravel, Vue.js et PostgreSQL. *La base refuse elle-même* un numéro en double ou une facture réécrite. API REST et tests automatisés."
           ]
         },
         {
-          "titre": "RDV Santé — rendez-vous et file d'attente en temps réel",
-          "sousTitre": "Projet personnel · code public · en ligne",
-          "lien": "github.com/diffonathan/rdv-sante",
-          "lignes": [
-            "Java 21, Spring Boot 4, Angular 22, Apache Kafka et PostgreSQL. Quatre services autonomes qui s'échangent des événements au lieu de s'appeler : *si l'un tombe les autres continuent*.",
-            "*Un outbox transactionnel* garantit qu'aucun événement n'est perdu ni émis deux fois ; un index unique partiel interdit, dans la base, que deux patients prennent le même créneau."
-          ]
-        },
-        {
-          "titre": "Artisans.ma — trouver un artisan qui accepte de venir",
+          "titre": "Artisans.ma — mise en relation avec des artisans",
           "sousTitre": "Projet personnel · code public · en ligne",
           "lien": "github.com/diffonathan/artisans-ma",
           "lignes": [
-            "TypeScript de bout en bout : NestJS et GraphQL côté API, Next.js 16 et React 19 côté interface. *La recherche montre les artisans dont le rayon déclaré couvre le chantier, pas les plus proches* — un peintre à 168 km apparaît, un menuisier à 30 km non.",
-            "Un avis n'existe que si la prestation a été payée puis déclarée terminée, *garanti sans clé étrangère*. *92 tests sur l'API, 172 sur l'interface.*"
+            "*API GraphQL Node.js (NestJS)*, MongoDB et Next.js. Recherche par rayon de déplacement, devis, avis et paiement."
           ]
         },
         {
@@ -92,29 +98,15 @@
           "sousTitre": "Projet personnel · code public · en ligne",
           "lien": "github.com/diffonathan/mizan",
           "lignes": [
-            "Python et FastAPI, recherche à deux bras sur les 589 articles du Code. *Toute réponse citant un article absent des textes retrouvés est rejetée en entier* — 31 inventions fabriquées pour l'essai, 31 arrêtées. Et il se tait quand aucun article ne correspond. *360 tests, bibliothèque standard seule.*"
+            "Python et FastAPI. *Il cite les articles retrouvés, ou il se tait.*"
           ]
         },
         {
-          "titre": "Réponse aux appels d'offres — outil interne",
-          "sousTitre": "MBO Services · en service",
+          "titre": "Tasswiya — délais du chèque impayé au Maroc",
+          "sousTitre": "Projet personnel · code public",
+          "lien": "github.com/diffonathan/tasswiya",
           "lignes": [
-            "Accompagne un dossier du premier document jusqu'à la facture : réception des pièces, lecture automatique, étapes verrouillées, tableau des affaires en cours. *Pensé pour des utilisateurs non techniciens* — chaque écran porte ses consignes."
-          ]
-        },
-        {
-          "titre": "Recrutement — du besoin exprimé à l'arrivée du candidat",
-          "sousTitre": "MBO Services · en service",
-          "lignes": [
-            "Remplace un tableur partagé et des dossiers rangés à la main : suivi des candidatures, production des documents d'embauche, archivage. Conforme au RGPD — les données d'un candidat sont effacées à l'échéance."
-          ]
-        },
-        {
-          "titre": "Trois produits pour un organisme de formation",
-          "sousTitre": "Prestation · en ligne",
-          "lien": "",
-          "lignes": [
-            "Une plateforme de formation et d'espace membres (abonnement, cours ouverts progressivement, installable sur téléphone), un journal qui importe un historique et *fait ressortir ce qui revient*, et un terminal qui rassemble *cinq sources publiques dispersées*."
+            "Symfony et PostgreSQL. Une machine à états suit cinq délais légaux et cite l'article qui s'applique."
           ]
         }
       ]
@@ -124,59 +116,66 @@
       "titre": "Compétences",
       "entrees": [
         {
-          "titre": "Langages",
+          "titre": "Front-end",
           "lignes": [
-            "Java · TypeScript · PHP · Python · SQL"
+            "React · Next.js · TypeScript",
+            "Vue.js · Angular · Astro",
+            "Tailwind CSS · GSAP"
           ]
         },
         {
-          "titre": "Développement web",
+          "titre": "Back-end",
           "lignes": [
-            "Spring Boot · Laravel · FastAPI",
-            "Angular · React · Vue 3 · Node.js",
-            "API REST · Stripe · RGPD"
+            "PHP (Laravel, Symfony)",
+            "Node.js · NestJS",
+            "Java (Spring Boot)",
+            "Python (FastAPI)"
+          ]
+        },
+        {
+          "titre": "API",
+          "lignes": [
+            "REST · GraphQL · Stripe"
           ]
         },
         {
           "titre": "Bases de données",
           "lignes": [
-            "PostgreSQL · MySQL · SQLite",
-            "Contraintes, triggers, migrations"
+            "PostgreSQL · MySQL",
+            "MongoDB"
           ]
         },
         {
-          "titre": "Architecture",
+          "titre": "Mobile",
           "lignes": [
-            "Microservices · Apache Kafka",
-            "Outbox transactionnel · événements"
+            "Flutter · Dart"
           ]
         },
         {
           "titre": "Cloud et déploiement",
           "lignes": [
-            "Cloudflare · Docker · VPS Linux",
-            "CI/CD · Git · GitHub Actions"
+            "Docker · Linux · Cloudflare",
+            "CI/CD · GitHub Actions"
           ]
         },
         {
           "titre": "IA et automatisation",
           "lignes": [
-            "Intégration de modèles de langage",
-            "Lecture et extraction de documents",
-            "n8n · Make · Zapier · SendPulse"
+            "Modèles de langage · RAG",
+            "n8n · Make · Zapier"
           ]
         },
         {
           "titre": "CMS",
           "lignes": [
-            "WordPress · Elementor · WooCommerce"
+            "WordPress · WooCommerce"
           ]
         },
         {
-          "titre": "Méthode et tests",
+          "titre": "Méthode",
           "lignes": [
             "Agile (Jira, Trello) · Figma",
-            "PHPUnit · JUnit · Testcontainers"
+            "Tests automatisés · Git"
           ]
         }
       ]
@@ -197,13 +196,6 @@
       ]
     }
   ],
-  "questions": [
-    "Le lien M2CG est une adresse Hostinger temporaire : elle cessera de répondre quand m2cg-ing.com sera branché. À remplacer ce jour-là."
-  ],
-  "avertissements": [
-    "Les trois produits Hope Traders Academy sont présentés comme une PRESTATION indépendante pour un client, jamais comme une participation à l'entreprise.",
-    "La durée par outil (un mois chacun) n'est pas mentionnée, comme demandé.",
-    "« Dix applications et sites en ligne » est vérifié le 7 octobre 2026 : les dix adresses répondent (le portfolio n'est pas compté). RDV Santé a d'abord échoué sur un délai de 90 s — c'est le réveil à froid de l'hébergement gratuit, pas une panne ; il répond en 4 s une fois réveillé.",
-    "« Quatre au code entièrement ouvert » : Factura, RDV Santé, Artisans.ma et Mizan ont leur dépôt public sur github.com/diffonathan."
-  ]
+  "questions": [],
+  "avertissements": []
 }

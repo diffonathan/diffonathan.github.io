@@ -45,7 +45,7 @@ export const identity = {
   telephone: '+212660179871',
   telephoneAffiche: '+212 660 179 871',
   email: 'diffoprincer@gmail.com',
-  availabilityBadge: 'Available — freelance or employed; on site, hybrid or remote',
+  availabilityBadge: 'Available — on site, hybrid or remote',
   // Mirrored on purpose: in English the primary download is the English CV,
   // and the secondary link points back to the French one.
   cvUrl: `${BASE}cv-en.pdf`,
@@ -585,8 +585,8 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Freelance Full Stack Developer',
-    company: 'Hope Traders Academy — contract work',
+    role: 'Full Stack Developer',
+    company: 'Hope Traders Academy — training company',
     period: '2026',
     missions: [
       'Three web products delivered end to end, each with its own marketing site and its application.',
@@ -634,10 +634,6 @@ export const contact = {
 export const disponibilite = {
   title: 'Working together',
   items: [
-    {
-      label: 'Freelance',
-      detail: 'Fixed-price or time-and-materials engagements, from design through to production.',
-    },
     {
       label: 'On site',
       detail: 'At your offices, on your team’s hours — including scoping phases and production releases.',
